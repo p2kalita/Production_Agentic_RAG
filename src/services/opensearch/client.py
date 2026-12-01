@@ -4,7 +4,6 @@ import logging
 from typing import Any, Dict, List, Optional
 
 from opensearchpy import OpenSearch
-from opensearchpy.exceptions import RequestError
 from src.config import Settings
 
 from .index_config_hybrid import ARXIV_PAPERS_CHUNKS_MAPPING, HYBRID_RRF_PIPELINE
@@ -85,14 +84,6 @@ class OpenSearchClient:
 
             logger.info(f"Hybrid index already exists: {self.index_name}")
             return False
-
-        except RequestError as e:
-            # Another worker created the index between our exists() check and create().
-            if e.error == "resource_already_exists_exception":
-                logger.info(f"Hybrid index already created by another process: {self.index_name}")
-                return False
-            logger.error(f"Error creating hybrid index: {e}")
-            raise
 
         except Exception as e:
             logger.error(f"Error creating hybrid index: {e}")
