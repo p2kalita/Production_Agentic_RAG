@@ -15,9 +15,7 @@ Week 5 completes our **production-grade RAG system** by integrating Ollama LLM w
 ## Architecture
 
 <p align="center">
-  <img src="../../static/week5_complete_rag.png" alt="Week 5 Complete RAG System Architecture" width="900">
-  <br>
-  <em>Complete RAG system with LLM generation layer (Ollama), hybrid retrieval pipeline, and Gradio interface</em>
+  <img src="static/week5_complete_rag.png" alt="Week 5 Complete RAG System Architecture" width="800">
 </p>
 
 ## Quick Start
