@@ -1,4 +1,3 @@
-import hashlib
 import logging
 from contextlib import contextmanager
 from typing import Generator, Optional
@@ -12,9 +11,6 @@ from src.schemas.database.config import PostgreSQLSettings
 
 logger = logging.getLogger(__name__)
 
-# Fixed key for pg_advisory_xact_lock that serializes schema creation across processes.
-# Derived from the string "rag-api:schema-init"; must be identical in every process.
-SCHEMA_INIT_LOCK_KEY = int.from_bytes(hashlib.sha256(b"rag-api:schema-init").digest()[:8], "big", signed=True)
 
 Base = declarative_base()
 
@@ -51,16 +47,15 @@ class PostgreSQLDatabase(BaseDatabase):
                 conn.execute(text("SELECT 1"))
                 logger.info("Database connection test successful")
 
-            # Create missing tables under a transaction-scoped advisory lock so that
-            # concurrent processes (uvicorn workers, Airflow tasks) don't race on
-            # CREATE TABLE. Waiters see the tables already exist once the lock frees.
-            with self.engine.begin() as conn:
-                conn.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": SCHEMA_INIT_LOCK_KEY})
+            # Check which tables exist before creating
+            inspector = inspect(self.engine)
+            existing_tables = inspector.get_table_names()
 
-                existing_tables = inspect(conn).get_table_names()
-                Base.metadata.create_all(bind=conn)
-                updated_tables = inspect(conn).get_table_names()
+            # Create tables if they don't exist (idempotent operation)
+            Base.metadata.create_all(bind=self.engine)
 
+            # Check if any new tables were created
+            updated_tables = inspector.get_table_names()
             new_tables = set(updated_tables) - set(existing_tables)
 
             if new_tables:
