@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="#-about-this-course">
-    <img src="static/mother_of_ai_project_rag_architecture.gif" alt="RAG Architecture" width="700">
+    <img src="static/week1_infra_setup.png" alt="RAG Architecture" width="700">
   </a>
 </p>
 
