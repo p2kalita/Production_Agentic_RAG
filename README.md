@@ -56,7 +56,7 @@ A comprehensive Jupyter notebook that guides you through building the keyword se
 *You'll add your OpenSearch dashboard screenshot here showing real paper searches with BM25 scoring and result rankings.*
 
 <p align="center">
-  <img src="../../static/week3_opensearch_dashboard.png" alt="OpenSearch Dashboard Retrieving Papers" width="800">
+  <img src="static/week3_opensearch_dashboard.png" alt="OpenSearch Dashboard Retrieving Papers" width="800">
   <br>
   <em>OpenSearch Dashboards showing keyword search results with BM25 relevance scoring</em>
 </p>
